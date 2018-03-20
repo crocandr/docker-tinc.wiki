@@ -5,6 +5,12 @@ This is an example of a simple Tinc environment:
   - DuckDNS add a static address for the sites. Because the sites don't have static IP address (or have multiple WAN connections with automatic failover)
   - Syncthing syncronizes the Tinc site config files between the tinc hosts
 
+## Prerequisites
+
+  - setup a port forward for the tinc ports to the tinc host on the company's WAN router
+  - setup a custom route on the company's router (default GW) to LAN network of another site, the gateway is the tinc host
+
+
 ## Configuration parameters
 
 Use this parameters on site's docker-compose file.
