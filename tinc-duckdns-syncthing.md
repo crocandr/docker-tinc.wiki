@@ -15,7 +15,7 @@ Use this parameters on site's docker-compose file.
 |TOKEN|||this is your DUCKDNS API token|
 |SITENAME|siteA|siteB| |
 |PORT|6955|7955|
-|PUBIP|mycompany-sitea.duckdns.org|mycompany-siteb.duckdns.org|
+|PUBADDR|mycompany-sitea.duckdns.org|mycompany-siteb.duckdns.org|
 |LANIP|192.168.0.253|192.168.99.253|
 |SUBNET|192.168.0.0/24|192.168.99.0/24|
 
@@ -47,13 +47,13 @@ services:
 ```
 docker-compose -f /srv/duckdns/docker-compose.yml up -d
 
-`mkdir /srv/tinc && cp -f /opt/docker-tinc/docker-compose_syncthing.yml /srv/tinc/docker-compose.yml`
+`mkdir /srv/tinc && curl -L -k -o /srv/tinc/docker-compose.yml https://raw.githubusercontent.com/crocandr/docker-tinc/master/docker-compose_syncthing.yml`
 
 Edit the docker-compose file and define site data:
 `vi /srv/tinc/docker-compose.yml`
   - SITENAME
   - PORT
-  - PUBIP
+  - PUBADDR
   - LANIP
   - SUBNET
 ```
